@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist SEEDF Pedagogia</title>
+<meta name="claude:search" content="Checklist de estudos para o concurso de professor efetivo da Secretaria de Educação do DF, componente Atividades (Pedagogia). A pessoa marca os tópicos do edital que já estudou, acompanha o progresso por bloco e salva ou envia o resultado. Visual de caderno escolar pautado, com marca-texto amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, encorajador, de professora para si mesma.
+   IDEA: um caderno escolar pautado, com margem vermelha e marca-texto.
+   PICTURE: o próprio checklist e o contador grande de progresso no topo.
+   COLOUR and TYPE: papel branco, tinta azul, margem vermelha, marca-texto amarelo; Nunito.
+   LAYOUT: uma coluna calma, barra de ações fixa embaixo, blocos com progresso. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121722);--ink:light-dark(#1b2440,#e7ebf5);--blue:light-dark(#1f45b5,#8fb0ff);--rule:light-dark(#dfe7f7,#222b3d);--red:light-dark(#e0484d,#ff7b7f);--hl:light-dark(#ffe94d,#c9a900);--muted:light-dark(#5d6680,#a3adc4);--card:light-dark(#f6f8fd,#19202e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(24px,4vw,48px) max(5vw,16px) 20px;max-width:920px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;color:var(--blue)}
+.num small{font-size:.4em;color:var(--muted);font-weight:600}
+.bar{height:14px;background:var(--rule);border-radius:7px;overflow:hidden;margin:12px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--hl);transition:width .4s}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.blk{background:var(--card);border-radius:10px;padding:10px 12px}
+.blk b{display:block;font-size:14px}.blk span{font-size:13px;color:var(--muted)}
+.blk .bar{height:6px;margin:6px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.chip{border:2px solid var(--blue);color:var(--blue);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.legend{font-size:13px;color:var(--muted)}
+</style>
+<header class="top">
+  <h1>Checklist SEEDF · Professor de Atividades</h1>
+  <p class="sub">Marque cada tópico que você já estudou. As marcações ficam guardadas neste aparelho. Base: último edital para efetivos (SEEDF 2022, Quadrix) mais o curso pré-edital do Gran. Quando terminar, toque em <b>Enviar por e-mail</b> ou <b>Enviar pelo WhatsApp</b>.</p>
+  <div class="big"><div class="num" id="pct">0%</div><div id="cnt" class="sub" style="margin:0">0 de 0 tópicos</div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="blocks" id="blocks"></div>
+  <div class="tools">
+    <button class="chip" id="onlyLeft" aria-pressed="false">Mostrar só o que falta</button>
+    <span class="legend"><b>2022</b> = só no edital de 2022 · <b>Gran</b> = só no curso do Gran (provável no próximo edital)</span>
+  </div>
+</header>
+
+<style>
+main{max-width:920px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{margin:28px 0 8px}
+.sec h2{font-weight:800;font-size:26px;line-height:1.1;margin:0 0 4px}
+.grp{margin:18px 0;background-image:repeating-linear-gradient(var(--bg) 0 47px,var(--rule) 47px 48px);border-left:3px solid var(--red);padding-left:14px}
+.grp h3{font-size:18px;margin:0;padding:10px 0 4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--bg)}
+.grp h3 small{color:var(--muted);font-weight:600;font-size:14px}
+.note{font-size:14px;color:var(--red);background:var(--bg);margin:0;padding:2px 0 6px}
+.it{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:11px 0 0;cursor:pointer}
+.it input{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--blue);border-radius:6px;margin:0;display:grid;place-items:center;background:var(--bg);cursor:pointer}
+.it input:checked{background:var(--blue)}
+.it input:checked::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it span{line-height:1.45}
+.it input:checked+span{background:linear-gradient(transparent 55%,var(--hl) 55%);}
+.tag{font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.hide{display:none}
+</style>
+<main id="list"></main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(5vw,12px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;z-index:5}
+.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:800}
+.btn.main{background:var(--blue);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+#status{font-size:13px;color:var(--muted);flex-basis:100%;text-align:center;margin:0}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}
+.box{background:var(--bg);border-radius:14px;padding:20px;max-width:440px;width:100%}
+.box h4{margin:0 0 8px;font-size:20px}
+.box textarea{width:100%;min-height:90px;font:16px Nunito,sans-serif;border:2px solid var(--rule);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+</style>
+<div class="dock">
+  <a class="btn main" id="mail" href="#" target="_blank" rel="noopener">Enviar por e-mail</a>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  <button class="btn" id="copy">Copiar resumo</button>
+  <button class="btn" id="save">Salvar</button>
+  <button class="btn" id="send">Salvar e marcar como enviado</button>
+  <p id="status">Carregando…</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h4 id="mt">Enviar o checklist</h4>
+    <p style="margin:0 0 10px">Quer deixar um recado junto? (opcional)</p>
+    <textarea id="note" maxlength="1000" placeholder="Ex.: Educação inclusiva eu vi só por cima."></textarea>
+    <div class="row"><button class="btn" id="cancel">Voltar</button><button class="btn main" id="confirm">Enviar agora</button></div>
+  </div>
+</div>
+
+<script>
+{
+const D=[
+ {s:"Conhecimentos Básicos",g:[
+  {t:"Língua Portuguesa",i:[["lp1","Compreensão e interpretação de textos de gêneros variados"],["lp2","Tipos e gêneros textuais"],["lp3","Ortografia oficial"],["lp4","Coesão: referenciação, substituição, repetição, conectores e sequenciação"],["lp5","Tempos e modos verbais"],["lp6","Classes de palavras"],["lp7","Coordenação e subordinação"],["lp8","Pontuação"],["lp9","Concordância verbal e nominal"],["lp10","Regência verbal e nominal e crase"],["lp11","Colocação dos pronomes átonos"],["lp12","Reescrita de frases e parágrafos (significação, substituição, formalidade)"],["lp13","Figuras de linguagem"]]},
+  {t:"Tecnologia na Educação e Informática Básica",tag:"2022",n:"O curso do Gran não tem esta disciplina.",i:[["inf1","Segurança da informação: vírus e backup"],["inf2","Plataforma Google (Drive, Docs, Meet, Classroom)"],["inf3","Ambiente Windows"],["inf4","Conceitos de internet"],["inf5","Organização de arquivos e pastas"]]},
+  {t:"Noções de Direito Administrativo",i:[["da1","Estado, governo e administração pública: conceitos, poderes, princípios"],["da2","Organização administrativa do Estado"],["da3","Administração direta e indireta"],["da4","Agentes públicos: espécies, deveres, cargo, emprego e função"],["da5","Poderes administrativos"],["da6","Atos administrativos: requisitos, atributos, espécies e invalidação"],["da7","Controle da administração e responsabilidade civil do Estado"],["da8","Lei Complementar nº 840/2011 (servidores do DF)"]]},
+  {t:"Conhecimentos sobre o Distrito Federal",i:[["df1","Realidade étnica, social, histórica, geográfica, cultural, política e econômica do DF e da RIDE"]]},
+  {t:"Temas do DF incluídos pelo Gran",tag:"Gran",i:[["dg1","Lei Orgânica do Distrito Federal"],["dg2","Plano Distrital de Política para Mulheres (PDPM)"],["dg3","Lei nº 11.340/2006 (Lei Maria da Penha)"],["dg4","Primeiros socorros"]]},
+  {t:"Atualidades (só para a discursiva)",i:[["at1","Temas atuais: política, economia, educação, saúde, tecnologia, sustentabilidade"]]}
+ ]},
+ {s:"Conhecimentos Complementares",g:[
+  {t:"Legislação",i:[["lg1","CF/1988, arts. 205 a 214"],["lg2","LDB, Lei nº 9.394/1996"],["lg3","ECA, Lei nº 8.069/1990 (Títulos I, II, IV e V)"],["lg4","Lei Brasileira de Inclusão (direito à educação)"],["lg5","Diretrizes Curriculares Nacionais da Educação Básica","2022"],["lg6","Reforma do Ensino Médio, Lei nº 13.415/2017","2022"],["lg7","Regimento Escolar da Rede Pública do DF"],["lg8","Plano Distrital de Educação (PDE 2015 a 2024)"],["lg9","Currículo em Movimento: pressupostos teóricos"],["lg10","Diretrizes de avaliação educacional da SEEDF","2022"],["lg11","Lei nº 5.105/2013 (carreira do Magistério)"],["lg12","Lei nº 5.106/2013","2022"],["lg13","PNE 2026 a 2036","Gran"],["lg14","Resolução nº 2/2023","Gran"]]},
+  {t:"Temas Educacionais e Pedagógicos",tag:"2022",i:[["te1","Planejamento e organização do trabalho pedagógico"],["te2","Currículo"],["te3","Tecnologias da informação e comunicação na educação"],["te4","Diversidade e direitos humanos"],["te5","Educação integral, do campo, de jovens e adultos e ambiental"],["te6","Educação especial e inclusiva"],["te7","Avaliação escolar"],["te8","Projeto político-pedagógico"],["te9","Gestão democrática"],["te10","Políticas públicas para a educação básica"],["te11","Relação professor e aluno"],["te12","Interdisciplinaridade"]]},
+  {t:"Educação Inclusiva: normas e documentos",tag:"Gran",i:[["ei1","Diretrizes para a Inclusão Escolar (2008) e Declaração de Salamanca"],["ei2","Política Nacional de Educação Especial na Perspectiva Inclusiva"],["ei3","Resolução CNE/CEB nº 4/2009 (AEE)"],["ei4","Lei nº 12.764/2012 (Berenice Piana, TEA)"],["ei5","Lei nº 13.146/2015 (LBI)"],["ei6","Parecer CNE/CP nº 50/2023"],["ei7","Resolução CEDF nº 3/2023"],["ei8","Currículo em Movimento da Educação Especial"],["ei9","Orientação Pedagógica da Educação Especial"],["ei10","Caderno de Orientação Pedagógica da Educação Especial (2025)"]]},
+  {t:"Educação Inclusiva: prática docente",tag:"Gran",i:[["ep1","Histórico das políticas de educação especial"],["ep2","AEE: plano de atendimento e adequação curricular"],["ep3","Tecnologias assistivas"],["ep4","Dificuldades x transtornos de aprendizagem"],["ep5","Papel do professor na adequação curricular"],["ep6","Papel do professor no ensino e aprendizagem na educação especial"],["ep7","Estudo de caso: papel do professor e parâmetros"],["ep8","Professor do AEE no assessoramento curricular"],["ep9","Prática inclusiva e atendimento à diversidade"],["ep10","Capacitismo: conceito e enfrentamento"],["ep11","Deficiências e Transtorno do Espectro Autista"],["ep12","Deficiência Intelectual e Altas Habilidades/Superdotação"],["ep13","Adequações curriculares e metodológicas"],["ep14","Estratégias inclusivas da Educação Precoce à EJA"],["ep15","EJA inclusiva: princípios, metodologias ativas e mundo do trabalho"],["ep16","Tipos de turmas para estudantes com deficiência/TEA"],["ep17","Cultura inclusiva na escola"]]},
+  {t:"Equidade, diversidade e direitos humanos",tag:"Gran",i:[["eq1","Lei Distrital nº 6.367/2019 (Maria da Penha no currículo)"],["eq2","Lei Distrital nº 4.374/2009 (combate à homofobia)"],["eq3","Lei Distrital nº 7.395/2024 (crianças migrantes e refugiadas)"],["eq4","Portaria SEEDF nº 279/2018 (estudantes indígenas)"],["eq5","Lei Distrital nº 5.816/2017 (crianças indígenas)"],["eq6","Resolução CNE/CP nº 1/2012 (Educação em Direitos Humanos)"],["eq7","Portaria MEC nº 470/2024 (PNEERQ)"],["eq8","Plano Nacional das DCNs Étnico-Raciais (2013)"]]}
+ ]},
+ {s:"Conhecimentos Específicos",g:[
+  {t:"Fundamentos da educação",i:[["fe1","Educação e sociedade: dimensões filosófica, histórico-cultural e pedagógica"],["fe2","Concepções e tendências pedagógicas"]]},
+  {t:"Currículo e produção do conhecimento",i:[["cu1","Teorias de currículo"],["cu2","Diversidade na formação humana"],["cu3","Relações entre sujeitos, conhecimentos e realidades"],["cu4","Dinâmica do trabalho educativo"]]},
+  {t:"Ensino e aprendizagem",i:[["ea1","Relação professor e aluno"],["ea2","Bases psicológicas da aprendizagem (Piaget, Vygotsky, Wallon)"],["ea3","Inteligências múltiplas de Gardner"],["ea4","Planejamento de ensino: objetivos, conteúdos, métodos e avaliação"],["ea5","Relação entre teoria e prática"],["ea6","Interdisciplinaridade e globalização do conhecimento"],["ea7","Dificuldades e potencialidades no cotidiano escolar"],["ea8","Formação continuada"],["ea9","Metodologia de ensino"],["ea10","Andragogia e o estudante adulto"],["ea11","Modalidade EJA"],["ea12","Políticas para EJA"]]},
+  {t:"Prática pedagógica por área",i:[["pp1","Linguagens"],["pp2","Matemática"],["pp3","Ciências da Natureza"],["pp4","Ciências Humanas e Sociais Aplicadas"]]},
+  {t:"BNCC e programas da SEEDF",i:[["bn1","BNCC: competências e habilidades (Educação Infantil e Fundamental)"],["bn2","Programa de Educação Precoce da SEEDF","Gran"],["bn3","Estratégia de Matrícula (CEE, classes especiais e bilíngues)","Gran"]]}
+ ]},
+ {s:"Discursiva",g:[
+  {t:"Treino de redação",i:[["dc1","Fiz pelo menos 1 redação de até 30 linhas"],["dc2","Treinei um tema de atualidades"],["dc3","Treinei um tema sobre o DF"]]}
+ ]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALL=[];D.forEach(s=>s.g.forEach(g=>g.i.forEach(i=>ALL.push({id:i[0],t:i[1],s:s.s,g:g.t}))));
+const VALID=new Set(ALL.map(a=>a.id));
+let done=new Set(), dirty=false, db=null, ref=null, canWrite=true;
+try{(JSON.parse(localStorage.getItem("seedf-ck")||"[]")).forEach(id=>VALID.has(id)&&done.add(id))}catch(e){}
+const $=id=>document.getElementById(id);
+const tagH=t=>t?`<span class="tag">${t}</span>`:"";
+$("list").innerHTML=D.map((s,si)=>`<section class="sec"><h2>${esc(s.s)}</h2>${s.g.map((g,gi)=>`<div class="grp" data-g="${si}-${gi}"><h3><span>${esc(g.t)}${tagH(g.tag)}</span><small></small></h3>${g.n?`<p class="note">${esc(g.n)}</p>`:""}${g.i.map(i=>`<label class="it" data-id="${i[0]}"><input type="checkbox" id="c-${i[0]}"><span>${esc(i[1])}${tagH(i[2])}</span></label>`).join("")}</div>`).join("")}</section>`).join("");
+function render(){
+  const only=$("onlyLeft").getAttribute("aria-pressed")==="true";
+  ALL.forEach(a=>{const c=$("c-"+a.id);c.checked=done.has(a.id);c.closest(".it").classList.toggle("hide",only&&done.has(a.id))});
+  D.forEach((s,si)=>s.g.forEach((g,gi)=>{const n=g.i.filter(i=>done.has(i[0])).length;const el=document.querySelector(`[data-g="${si}-${gi}"]`);el.querySelector("small").textContent=`${n} de ${g.i.length}`;el.classList.toggle("hide",only&&n===g.i.length)}));
+  const tot=done.size,all=ALL.length,p=Math.round(tot/all*100);
+  links();
+  $("pct").textContent=p+"%";$("cnt").textContent=`${tot} de ${all} tópicos estudados`;$("bar").style.width=p+"%";
+  $("blocks").innerHTML=D.map(s=>{const ids=s.g.flatMap(g=>g.i.map(i=>i[0]));const n=ids.filter(x=>done.has(x)).length;return `<div class="blk"><b>${esc(s.s)}</b><span>${n} de ${ids.length}</span><div class="bar"><i style="width:${Math.round(n/ids.length*100)}%"></i></div></div>`}).join("");
+}
+const MAIL="kennedyjuliano1234@gmail.com";
+function packed(){
+  const per=D.map(s=>{const ids=s.g.flatMap(g=>g.i.map(i=>i[0]));return s.s+": "+ids.filter(x=>done.has(x)).length+"/"+ids.length}).join("; ");
+  return "Checklist SEEDF Atividades: "+done.size+" de "+ALL.length+" topicos estudados.\n"+per+"\n\nCODIGO (nao apague): CK="+[...done].sort().join(",")+"\n\nRecado: ";
+}
+function links(){
+  const b=packed();
+  $("mail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent("Checklist SEEDF "+new Date().toLocaleDateString("pt-BR"))+"&body="+encodeURIComponent(b);
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(b);
+}
+function local(){try{localStorage.setItem("seedf-ck",JSON.stringify([...done]))}catch(e){}}
+function status(t){$("status").textContent=t}
+$("list").addEventListener("change",e=>{const l=e.target.closest(".it");if(!l)return;const id=l.dataset.id;e.target.checked?done.add(id):done.delete(id);local();render();if(ref&&canWrite){dirty=true;status("Alterações não salvas na nuvem. Toque em Salvar.")}else status("Salvo neste aparelho. Para mandar, use Enviar por e-mail ou pelo WhatsApp.")});
+$("onlyLeft").addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");render()});
+function summary(){
+  const lines=["Checklist SEEDF Atividades: "+done.size+" de "+ALL.length+" tópicos estudados.","","FALTA ESTUDAR:"];
+  D.forEach(s=>{const miss=s.g.flatMap(g=>g.i.filter(i=>!done.has(i[0])).map(i=>"- "+g.t+": "+i[1]));if(miss.length){lines.push("","["+s.s+"]",...miss)}});
+  return lines.join("\n");
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary());status("Resumo copiado. Cole no WhatsApp.")}catch(e){status("Não deu para copiar neste aparelho.")}});
+const fmt=d=>new Date(d).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+async function write(extra){
+  if(!ref){status("Sem conexão com o salvamento. Use Copiar resumo e mande pelo WhatsApp.");return false}
+  if(!canWrite){status("Seu acesso é só de leitura. Peça para te convidarem como editora, ou use Copiar resumo.");return false}
+  $("save").disabled=$("send").disabled=true;
+  const body={marcados:[...done].sort(),total:ALL.length,estudados:done.size,salvoEm:new Date().toISOString(),...extra};
+  try{await ref.set(body);dirty=false;status((extra.status==="enviado"?"Enviado em ":"Salvo em ")+fmt(body.salvoEm));return true}
+  catch(e){if(e&&e.code==="invalid_argument"){canWrite=false;status("Seu acesso é só de leitura. Peça para te convidarem como editora, ou use Copiar resumo.")}else status("Não consegui salvar agora. Tente de novo em instantes.");return false}
+  finally{$("save").disabled=$("send").disabled=false}
+}
+let lastSent=null;
+$("save").addEventListener("click",()=>write({status:"rascunho",enviadoEm:lastSent}));
+$("send").addEventListener("click",()=>{$("modal").classList.add("on");$("note").focus()});
+$("cancel").addEventListener("click",()=>$("modal").classList.remove("on"));
+$("confirm").addEventListener("click",async()=>{const now=new Date().toISOString();const ok=await write({status:"enviado",enviadoEm:now,recado:$("note").value.trim().slice(0,1000)});if(ok){lastSent=now;$("modal").classList.remove("on")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("on")});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+render();status("Conectando ao salvamento…");
+(async()=>{
+  if(!(window.claude&&window.claude.use)){$("save").classList.add("hide");$("send").classList.add("hide");status("Suas marcações ficam salvas neste aparelho. Para mandar, use Enviar por e-mail ou pelo WhatsApp.");return}
+  let t=setTimeout(()=>status("O salvamento ainda não respondeu. Suas marcações ficam neste aparelho; use Copiar resumo se precisar."),10000);
+  try{db=(window.claude&&window.claude.use)?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){clearTimeout(t);$("save").classList.add("hide");$("send").classList.add("hide");status("Suas marcações ficam salvas neste aparelho. Para mandar, use Enviar por e-mail ou pelo WhatsApp.");return}
+  try{const u=await window.claude.use("user");if(u&&u.can){const w=await u.can("data.write");if(w===false)canWrite=false}}catch(e){}
+  ref=db.doc("checklist/progresso");
+  try{const s=await ref.get();clearTimeout(t);
+    if(s.exists){const d=s.data()||{};if(Array.isArray(d.marcados)&&!dirty){done=new Set(d.marcados.filter(x=>VALID.has(x)));local();render()}lastSent=d.enviadoEm||null;status(d.salvoEm?(d.status==="enviado"?"Último envio: ":"Último salvamento: ")+fmt(d.salvoEm):"Pronto para salvar.")}
+    else status(canWrite?"Pronto. Marque e toque em Salvar.":"Seu acesso é só de leitura. Use Copiar resumo.");
+  }catch(e){clearTimeout(t);status("Não consegui carregar o que foi salvo. Suas marcações deste aparelho continuam aqui.")}
+})();
+}
+</script>
+</body>
+</html>
